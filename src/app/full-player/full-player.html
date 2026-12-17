@@ -1,188 +1,109 @@
-<div class="full-player">
-
-
-<!-- TOP BAR -->
-
-<div class="top">
-
-<button
-(click)="closePlayer()">
-⌄
-</button>
-
-
-<h3>
-Now Playing
-</h3>
-
-
-</div>
-
-
-
-
-<!-- COVER IMAGE -->
-
-<img
-class="big-cover"
-[src]="playerService.currentSong?.imageUrl">
-
-
-
-
-
-<!-- SONG INFO -->
-
-<div class="song-info">
-
-
-<h1>
-{{playerService.currentSong?.title}}
-</h1>
-
-
-<p>
-{{playerService.currentSong?.artist}}
-</p>
-
-
-</div>
-
-
-
-
-
-<!-- PROGRESS -->
-
-<div class="progress">
-
-
-<span>
-{{formatTime(playerService.currentTime)}}
-</span>
-
-
-
-<input
-type="range"
-
-min="0"
-
-[max]="playerService.duration"
-
-[value]="playerService.currentTime"
-
-
-(input)="
-playerService.seek(
-+$any($event.target).value
-)
-"
-
-
-
->
-
-
-
-<span>
-{{formatTime(playerService.duration)}}
-</span>
-
-
-
-</div>
-
-
-
-
-
-<!-- CONTROLS -->
-
-<div class="controls">
-
-
-<button
-[class.active]="playerService.shuffle"
-(click)="playerService.toggleShuffle()">
-
-🔀
-
-</button>
-
-
-
-
-<button
-(click)="playerService.playPrevious()">
-
-⏮
-
-</button>
-
-
-
-
-
-<button
-class="main-play"
-
-(click)="playerService.togglePlayPause()">
-
-
-{{playerService.isPlaying ? '⏸':'▶'}}
-
-
-</button>
-
-
-
-
-
-<button
-(click)="playerService.playNext()">
-
-⏭
-
-</button>
-
-
-
-
-
-<button
-[class.active]="playerService.repeat"
-(click)="playerService.toggleRepeat()">
-
-🔁
-
-</button>
-
-
-
-</div>
-
-
-
-
-
-<!-- BOTTOM -->
-
-<div class="bottom">
-
-
-<button>
-❤️
-</button>
-
-
-<button>
-☰ Queue
-</button>
-
-
-</div>
-
-
-
+<div class="full-player" role="dialog" aria-label="Now playing">
+
+  <!-- BLURRED BACKGROUND FROM COVER ART -->
+  @if (playerService.currentSong?.imageUrl) {
+    <div class="backdrop"
+         [style.background-image]="backdropImage"></div>
+  }
+
+  <div class="content">
+
+    <!-- TOP BAR -->
+    <header class="top">
+      <button type="button" class="icon-btn" (click)="closePlayer()" aria-label="Close player">
+        <svg viewBox="0 0 24 24"><path class="line" d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <h2>Now Playing</h2>
+      <span class="spacer"></span>
+    </header>
+
+    <!-- COVER -->
+    <div class="cover" [class.playing]="playerService.isPlaying">
+      @if (playerService.currentSong?.imageUrl) {
+        <img [src]="playerService.currentSong?.imageUrl"
+             [alt]="playerService.currentSong?.title + ' cover'">
+      } @else {
+        <div class="no-cover">♪</div>
+      }
+    </div>
+
+    <!-- SONG INFO + LIKE -->
+    <div class="song-info">
+      <div class="text">
+        <h1 [title]="playerService.currentSong?.title || ''">
+          {{ playerService.currentSong?.title || 'No song selected' }}
+        </h1>
+        <p>{{ playerService.currentSong?.artist || 'Unknown artist' }}</p>
+      </div>
+
+      <button type="button" class="icon-btn like"
+              [class.liked]="isLiked"
+              [attr.aria-pressed]="isLiked"
+              (click)="toggleLike()"
+              aria-label="Like song">
+        <svg viewBox="0 0 24 24">
+          <path class="line" d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress">
+      <input type="range" min="0" step="1"
+             [max]="playerService.duration || 0"
+             [value]="playerService.currentTime || 0"
+             [style.--progress]="progressPercent + '%'"
+             (input)="onSeek($event)"
+             aria-label="Seek">
+      <div class="times">
+        <span>{{ formatTime(playerService.currentTime) }}</span>
+        <span>-{{ formatTime(remainingTime) }}</span>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <button type="button" class="icon-btn toggle"
+              [class.active]="playerService.shuffle"
+              [attr.aria-pressed]="!!playerService.shuffle"
+              (click)="playerService.toggleShuffle()"
+              aria-label="Shuffle" title="Shuffle">
+        <svg viewBox="0 0 24 24"><path class="line" d="M3 6h3c5 0 7 12 12 12h3M3 18h3c5 0 7-12 12-12h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn skip" (click)="playerService.playPrevious()" aria-label="Previous song" title="Previous">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg>
+      </button>
+
+      <button type="button" class="main-play" (click)="playerService.togglePlayPause()"
+              [attr.aria-label]="playerService.isPlaying ? 'Pause' : 'Play'">
+        @if (playerService.isPlaying) {
+          <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        } @else {
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        }
+      </button>
+
+      <button type="button" class="icon-btn skip" (click)="playerService.playNext()" aria-label="Next song" title="Next">
+        <svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn toggle"
+              [class.active]="playerService.repeat"
+              [attr.aria-pressed]="!!playerService.repeat"
+              (click)="playerService.toggleRepeat()"
+              aria-label="Repeat" title="Repeat">
+        <svg viewBox="0 0 24 24"><path class="line" d="M17 3l3 3-3 3M4 12v-2a4 4 0 0 1 4-4h12M7 21l-3-3 3-3M20 12v2a4 4 0 0 1-4 4H4"/></svg>
+      </button>
+    </div>
+
+    <!-- BOTTOM -->
+    <footer class="bottom">
+      <button type="button" class="pill" (click)="openQueue.emit()">
+        <svg viewBox="0 0 24 24"><path class="line" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Queue
+      </button>
+    </footer>
+
+  </div>
 </div>

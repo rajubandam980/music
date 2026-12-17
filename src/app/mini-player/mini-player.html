@@ -1,66 +1,65 @@
-<div 
-class="mini-player"
-(click)="playerService.openFullPlayer()">
+<div class="mini-player" (click)="openPlayer()">
 
+  <!-- thin progress line (mobile) -->
+  <div class="progress-line" [style.width.%]="progressPercent"></div>
 
-  <!-- LEFT: IMAGE + SONG INFO -->
-
+  <!-- LEFT: cover + info + like -->
   <div class="song-info">
+    <img class="cover" alt=""
+         [src]="playerService.currentSong?.imageUrl ||
+                'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200'">
 
-    <img
-      [src]="
-      playerService.currentSong?.imageUrl ||
-      'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200'
-      "
-      class="cover"
-    >
+    <button type="button" class="details" aria-label="Open full player">
+      <span class="title">{{ playerService.currentSong?.title || 'No Song' }}</span>
+      <span class="artist">{{ playerService.currentSong?.artist || '' }}</span>
+    </button>
 
+    <button type="button" class="icon-btn heart"
+            [class.liked]="likes.isLiked(playerService.currentSong)"
+            [attr.aria-pressed]="likes.isLiked(playerService.currentSong)"
+            (click)="likes.toggle(playerService.currentSong); $event.stopPropagation()"
+            aria-label="Like song">
+      <svg viewBox="0 0 24 24"><path class="line" d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>
+    </button>
+  </div>
 
-    <div class="details">
+  <!-- CENTER: controls (clicks here don't open the full player) -->
+  <div class="center" (click)="$event.stopPropagation()">
+    <div class="controls">
+      <button type="button" class="icon-btn desktop" (click)="playerService.playPrevious()" aria-label="Previous song">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg>
+      </button>
 
-      <h4>
-        {{playerService.currentSong?.title || 'No Song'}}
-      </h4>
+      <button type="button" class="play" (click)="playerService.togglePlayPause()"
+              [attr.aria-label]="playerService.isPlaying ? 'Pause' : 'Play'">
+        @if (playerService.isPlaying) {
+          <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        } @else {
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        }
+      </button>
 
-      <p>
-        {{playerService.currentSong?.artist || ''}}
-      </p>
-
+      <button type="button" class="icon-btn" (click)="playerService.playNext()" aria-label="Next song">
+        <svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg>
+      </button>
     </div>
 
+    <div class="seek desktop">
+      <span>{{ formatTime(playerService.currentTime) }}</span>
+      <input type="range" min="0" step="1" aria-label="Seek"
+             [max]="playerService.duration || 0"
+             [value]="playerService.currentTime || 0"
+             [style.--progress]="progressPercent + '%'"
+             (input)="onSeek($event)">
+      <span>{{ formatTime(playerService.duration) }}</span>
+    </div>
   </div>
 
-
-
-  <!-- RIGHT CONTROLS -->
-
-  <div class="actions">
-
-
-    <button
-      class="heart"
-      (click)="$event.stopPropagation()">
-
-      ♡
-
+  <!-- RIGHT: expand (desktop) -->
+  <div class="right desktop">
+    <button type="button" class="icon-btn" aria-label="Open full player">
+      <svg viewBox="0 0 24 24"><path class="line" d="M6 15l6-6 6 6"/></svg>
     </button>
-
-
-
-    <button
-      class="play"
-      (click)="
-      playerService.togglePlayPause()
-      ">
-
-
-      {{playerService.isPlaying ? '⏸':'▶'}}
-
-
-    </button>
-
-
   </div>
-
 
 </div>

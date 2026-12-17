@@ -1,39 +1,30 @@
 <nav class="navbar">
 
-  <!-- LEFT: LOGO -->
-  <div class="nav-left">
-    <a routerLink="/" class="logo">
-      <!-- <span class="logo-icon">🎵</span> -->
-      <span class="logo-text">R Music</span>
+  <a routerLink="/" class="logo">
+    <span class="logo-mark">♪</span>
+    R Music
+  </a>
+
+  <!-- Top bar on desktop, bottom tab bar on mobile -->
+  <div class="nav-links">
+
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+      <span>Home</span>
     </a>
+
+    <a routerLink="/songs" routerLinkActive="active">
+      <svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>
+      <span>Search</span>
+    </a>
+
+    <a routerLink="/playlists" routerLinkActive="active">
+      <svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 15"/></svg>
+      <span>Your Library</span>
+    </a>
+
   </div>
 
-  <!-- CENTER: MENU -->
-  <div class="nav-center">
-
-    <!-- <a routerLink="/" routerLinkActive="active">Home</a> -->
-
-    <a routerLink="/songs" routerLinkActive="active">Songs</a>
-
-    <a routerLink="/playlists" routerLinkActive="active">Playlists</a>
-
-    <!-- <a routerLink="/podcasts" routerLinkActive="active">Podcasts</a> -->
-
-    <a routerLink="/register" class="pro">Go Pro</a> 
-
-  </div>
-
-  <!-- RIGHT: AUTH -->
-  <!-- <div class="nav-right">
-
-    <a class="login-btn" routerLink="/login">
-      Login
-    </a>
-
-    <a class="signup-btn" routerLink="/register">
-      Sign Up
-    </a>
-
-  </div> -->
+  <a routerLink="/register" class="pro">Go Pro</a>
 
 </nav>

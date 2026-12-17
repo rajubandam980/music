@@ -1,19 +1,39 @@
 <div class="auth-container">
-
   <div class="auth-box">
 
-    <h2>Login</h2>
+    <div class="logo" aria-hidden="true">♪</div>
+    <h1>Log in to R Music</h1>
 
-    <input type="text" placeholder="Email or Username" />
-    <input type="password" placeholder="Password" />
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
 
-    <button class="auth-btn">Login</button>
+      <label>
+        Email address
+        <input type="email" formControlName="email" autocomplete="email"
+               placeholder="name@domain.com" [class.invalid]="showError('email')">
+        @if (showError('email')) { <small>Enter a valid email address.</small> }
+      </label>
 
-    <p>
+      <label>
+        Password
+        <span class="password-field">
+          <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                 autocomplete="current-password" [class.invalid]="showError('password')">
+          <button type="button" class="toggle" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </span>
+        @if (showError('password')) { <small>Enter your password.</small> }
+      </label>
+
+      <button type="submit" class="auth-btn">Log In</button>
+
+      @if (message) { <p class="message" role="status">{{ message }}</p> }
+    </form>
+
+    <p class="switch">
       Don't have an account?
       <a routerLink="/register">Sign up</a>
     </p>
 
   </div>
-
 </div>

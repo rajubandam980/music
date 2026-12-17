@@ -1,22 +1,67 @@
 <div class="auth-container">
-
   <div class="auth-box">
 
-    <h2>Sign Up</h2>
+    <div class="logo" aria-hidden="true">♪</div>
+    <h1>Sign up to start listening</h1>
 
-    <input type="text" placeholder="First Name" />
-    <input type="text" placeholder="Last Name" />
-    <input type="email" placeholder="Email" />
-    <input type="password" placeholder="Password" />
-    <input type="password" placeholder="Confirm Password" />
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
 
-    <button class="auth-btn">Create Account</button>
+      <div class="row">
+        <label>
+          First name
+          <input type="text" formControlName="firstName" autocomplete="given-name"
+                 [class.invalid]="showError('firstName')">
+          @if (showError('firstName')) { <small>Enter your first name.</small> }
+        </label>
 
-    <p>
+        <label>
+          Last name
+          <input type="text" formControlName="lastName" autocomplete="family-name"
+                 [class.invalid]="showError('lastName')">
+          @if (showError('lastName')) { <small>Enter your last name.</small> }
+        </label>
+      </div>
+
+      <label>
+        Email address
+        <input type="email" formControlName="email" autocomplete="email"
+               placeholder="name@domain.com" [class.invalid]="showError('email')">
+        @if (showError('email')) { <small>Enter a valid email address.</small> }
+      </label>
+
+      <label>
+        Password
+        <span class="password-field">
+          <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                 autocomplete="new-password" [class.invalid]="showError('password')">
+          <button type="button" class="toggle" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </span>
+      </label>
+
+      <ul class="rules">
+        <li [class.ok]="password.length >= 8">At least 8 characters</li>
+        <li [class.ok]="hasLetter">At least 1 letter</li>
+        <li [class.ok]="hasNumber">At least 1 number or symbol</li>
+      </ul>
+
+      <label>
+        Confirm password
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="confirmPassword"
+               autocomplete="new-password" [class.invalid]="passwordMismatch">
+        @if (passwordMismatch) { <small>Passwords don't match.</small> }
+      </label>
+
+      <button type="submit" class="auth-btn">Create Account</button>
+
+      @if (message) { <p class="message" role="status">{{ message }}</p> }
+    </form>
+
+    <p class="switch">
       Already have an account?
-      <a routerLink="/login">Login</a>
+      <a routerLink="/login">Log in</a>
     </p>
 
   </div>
-
 </div>

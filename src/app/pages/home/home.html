@@ -1,57 +1,52 @@
-<div class="hero">
+<div class="home">
 
-  <div class="hero-content">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
 
-    <h1>
-      Your Music.
-      <br>
-      Anywhere.
-    </h1>
+      <div class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
 
-    <p>
-      Discover millions of songs,
-      create playlists,
-      and enjoy your favorite music.
-    </p>
+      <h1>
+        Your Music.
+        <span class="gradient-text">Anywhere.</span>
+      </h1>
 
-<div class="hero-buttons">
+      <p>
+        Discover millions of songs, create playlists,
+        and enjoy your favorite music.
+      </p>
 
-    <button
-    class="browse-btn"
-    routerLink="/songs">
-    Browse Songs
-  </button>
+      <div class="hero-buttons">
+        <a class="btn start-btn" routerLink="/playlists">▶ Start Listening</a>
+        <a class="btn browse-btn" routerLink="/songs">Browse Songs</a>
+      </div>
 
-  <button
-    class="start-btn"
-    routerLink="/playlists">
-    Start Listening
-  </button>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <a class="feature-card" routerLink="/songs">
+      <span class="icon">🎧</span>
+      <h3>Unlimited Streaming</h3>
+      <p>Listen to your favorite music anytime.</p>
+    </a>
+
+    <a class="feature-card" routerLink="/playlists">
+      <span class="icon">❤️</span>
+      <h3>Create Playlists</h3>
+      <p>Build your own music collection.</p>
+    </a>
+
+    <a class="feature-card" routerLink="/songs">
+      <span class="icon">🔍</span>
+      <h3>Smart Search</h3>
+      <p>Find songs instantly.</p>
+    </a>
+
+  </section>
 
 </div>
-
-  </div>
-
-</div>
-
-<!-- <section class="features">
-
-  <div class="feature-card">
-    🎧
-    <h3>Unlimited Streaming</h3>
-    <p>Listen to your favorite music anytime.</p>
-  </div>
-
-  <div class="feature-card">
-    ❤️
-    <h3>Create Playlists</h3>
-    <p>Build your own music collection.</p>
-  </div>
-
-  <div class="feature-card">
-    🔍
-    <h3>Smart Search</h3>
-    <p>Find songs instantly.</p>
-  </div>
-
-</section> -->

@@ -286,6 +286,181 @@ export const SONGS = [
     artist: 'S. Janaki',
     songUrl: 'music/evegreen/akasam yenatidho.mp3',
     imageUrl: 'Images/golimaar-chakri.webp'
-  }
+  },
+  {
+    id:35,
+    title: 'Chiru Chiru Chiru',
+    artist: 'Hari Charan, Tanvi',
+    songUrl: 'music/1-Chiru Chiru Chiru-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Awaara-2010.jpg'
+  },
+  {
+    id:36,
+    title: 'Arere Vaanaa',
+    artist: 'Rahul Nambiar, Saindhavi',
+    songUrl: 'music/3-Arere Vaanaa-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Awaara-2010.jpg'
+  },
+  {
+    id:37,
+    title: 'Poolane Kunukeyamantaa',
+    artist: 'Vijay Prakash, Neeti Mohan',
+    songUrl: 'music/04 - Poolane Kunukeyamantaa.mp3',
+    imageUrl: 'Images/I-Manoharudu-2014jpeg.jpg'
+  },
+  {
+    id:38,
+    title: 'Nee Yadalo Naaku',
+    artist: 'Yuvan Shankar Raja, Tanvi',
+    songUrl: 'music/5-Nee Yadalo Naaku-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Awaara-2010.jpg'
+  },
+  {
+    id:39,
+    title: 'Nuvvunte Naa Jathagaa',
+    artist: 'Sid Sriram, Isshrathquadhre',
+    songUrl: 'music/06 - Nuvvunte Naa Jathagaa (Reprise).mp3',
+    imageUrl: 'Images/I-Manoharudu-2014jpeg.jpg'
+  },
+    {
+    id:40,
+    title: 'Aaya Sher',
+    artist: 'Addula Jangireddy',
+    songUrl: 'music/Aaya Sher.mp3',
+    imageUrl: 'Images/The-Paradise-Naa-Songs-Download-Nani-Kayadu-Loher-Keerthy-Suresh-Anirudh-Ravi-Chander.jpg'
+  },
+  {
+    id:41,
+    title: 'Anjaana Anjaani',
+    artist: 'Anirudh Ravichander, Sublashini',
+    songUrl: 'music/Anjaana Anjaani.mp3',
+    imageUrl: 'Images/The-Paradise-Naa-Songs-Download-Nani-Kayadu-Loher-Keerthy-Suresh-Anirudh-Ravi-Chander.jpg'
+  },
+  {
+    id:42,
+    title: 'Adhento Gaani Vunnapaatuga',
+    artist: 'Anirudh Ravichander',
+    songUrl: 'music/Adhento Gaani Vunnapaatuga - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Jersey-Jpeg.jpg'
+  },
+  {
+    id:43,
+    title: 'Chinnadana Neekosam',
+    artist: 'Raj Hasan, Anup, Sravani',
+    songUrl: 'music/Chinnadana Neekosam - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Ishq-2012jpeg.jpg'
+  },
+  {
+    id:44,
+    title: 'Endhukila Nannu Vedhisthunavey',
+    artist: 'Kunal Ganjawala',
+    songUrl: 'music/Endhukila Nannu Vedhisthunavey-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Heart-Attack-2014.jpg'
+  },
+  {
+    id:45,
+    title: 'Lachchamma',
+    artist: 'Anup, Nithin',
+    songUrl: 'music/Lachchamma - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Ishq-2012jpeg.jpg'
+  },
+  {
+    id:46,
+    title: 'Oh Priya Priya',
+    artist: 'Adnan Sami, Nithya Menon',
+    songUrl: 'music/Oh Priya Priya - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Ishq-2012jpeg.jpg'
+  },
+  {
+  //   id:47,
+  //   title: 'Endhukila Nannu Vedhisthunavey',
+  //   artist: 'Kunal Ganjawala',
+  //   songUrl: 'music/Endhukila Nannu Vedhisthunavey-SenSongsMp3.Co.mp3',
+  //   imageUrl: ''
+  // },
+  //{
+    id:48,
+    title: 'Thats All Right Mama',
+    artist: 'Anoop Rubens, Tippu',
+    songUrl: 'music/Thats All Right Mama-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Heart-Attack-2014.jpg'
+  },
+  {
+    id:49,
+    title: 'Thuhi Hai Thuhi',
+    artist: 'Anoop Rubens, Smitha Belluri',
+    songUrl: 'music/Thuhi Hai Thuhi-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Heart-Attack-2014.jpg'
+  },
+  {
+    id:50,
+    title: 'Thu He Rey',
+    artist: 'Nikhil D’Souza, Nitya Menon',
+    songUrl: 'music/Thu He Rey - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Heart-Attack-2014.jpg'
+  },
+  {
+    id:51,
+    title: 'Gunde Jaari Gallanthayyinde',
+    artist: 'Anup Rubens, Sravani, Chorus',
+    songUrl: 'music/Gunde Jaari Gallanthayyinde - SenSongsmp3.Co.mp3',
+    imageUrl: 'Images/Gunde-Jaari-Gallanthayyinde-jpeg.jpg'
+  },
+  {
+    id:51,
+    title: 'Jennifer Lopez',
+    artist: 'Benny Dayal',
+    songUrl: 'music/Jennifer Lopez-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Jalsa-2008.jpg'
+  },
+  {
+    id:52,
+    title: 'My Heart Is Beating',
+    artist: 'KK',
+    songUrl: 'music/My Heart Is Beating-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Jalsa-2008.jpg'
+  },
+  {
+    id:53,
+    title: 'Gaallo Thelinattunde',
+    artist: 'Tippu',
+    songUrl: 'music/Gaallo Thelinattunde-SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Jalsa-2008.jpg'
+  },
+  {
+    id:54,
+    title: 'Neno Butterfly',
+    artist: 'Sublahshini',
+    songUrl: 'music/Neno Butterfly.mp3',
+    imageUrl: 'Images/Vishwanath-and-sons-telugu-movie-naa-songs-download-2026-suriya.jpg'
+  },
+  {
+    id:55,
+    title: 'Ruku Ruku Rukmini',
+    artist: 'Anurag Kulkarni',
+    songUrl: 'music/Ruku Ruku Rukmini.mp3',
+    imageUrl: 'Images/Alias-Rukmini-Naa-Songs-Download-Nithin-2026-Telugu-Movie.jpg'
+  },
+  {
+    id:55,
+    title: 'Srivalli',
+    artist: 'Sid Sriram',
+    songUrl: 'music/Srivalli.mp3',
+    imageUrl: 'Images/pushpa-songs-naa-songs.jpeg'
+  },
+  {
+    id:55,
+    title: 'The Life Of Ram',
+    artist: 'Pradeep Kumar',
+    songUrl: 'music/The Life Of Ram - SenSongsMp3.Co.mp3',
+    imageUrl: 'Images/Jaanu-2020jpeg.jpg'
+  },
+  {
+    id:55,
+    title: 'Yesha Nagula',
+    artist: 'Addula Jangireddy, Prabha',
+    songUrl: 'music/Yesha Nagula.mp3',
+    imageUrl: 'Images/The-Paradise-Naa-Songs-Download-Nani-Kayadu-Loher-Keerthy-Suresh-Anirudh-Ravi-Chander.jpg'
+  },
 
 ];

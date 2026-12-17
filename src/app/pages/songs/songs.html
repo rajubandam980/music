@@ -1,76 +1,70 @@
 <div class="songs-page">
 
-  <h1 class="page-title"></h1>
-    <!-- SEARCH BAR -->
-<div class="search-box">
-  <span class="search-icon">🔍</span>
+  <header class="page-header">
+    <h1>All Songs</h1>
+    <p>{{ songs.length }} songs</p>
+  </header>
 
-  <input
-    type="text"
-    placeholder="Search songs..."
-    [(ngModel)]="searchText"
-    (input)="filterSongs()">
-</div>
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <button type="button" class="play-circle" (click)="toggleAll()"
+            [attr.aria-label]="isListPlaying ? 'Pause' : 'Play all'">
+      @if (isListPlaying) {
+        <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      } @else {
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      }
+    </button>
 
-<div class="song-list">
+    <button type="button" class="shuffle-btn" [class.on]="playerService.shuffle"
+            [attr.aria-pressed]="!!playerService.shuffle"
+            (click)="playerService.toggleShuffle()" aria-label="Shuffle">
+      <svg viewBox="0 0 24 24"><path class="line" d="M3 6h3c5 0 7 12 12 12h3M3 18h3c5 0 7-12 12-12h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg>
+    </button>
 
-  <div class="song-card"
-       *ngFor="let song of filteredSongs"
-       [class.active]="song.id === playerService.currentSong?.id"
-       (click)="playSong(song)">
-
-    <div class="song-left">
-      <img [src]="song.imageUrl" class="song-cover" alt="cover">
-      <div class="song-text">
-        <h3>{{ song.title }}</h3>
-        <p>{{ song.artist }}</p>
-      </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><path class="line" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4"/></svg>
+      <input type="text" placeholder="What do you want to play?"
+             aria-label="Search songs" [(ngModel)]="searchText">
+      @if (searchText) {
+        <button type="button" class="clear" (click)="searchText = ''" aria-label="Clear search">✕</button>
+      }
     </div>
-
-<button class="play-btn"
-        (click)="playSong(song)">
-
-  <span *ngIf="playerService.currentSong?.id === song.id && playerService.isPlaying">
-    ⏸
-  </span>
-
-  <span *ngIf="playerService.currentSong?.id !== song.id || !playerService.isPlaying">
-    ▶
-  </span>
-
-</button>
-
   </div>
 
-</div>
+  <!-- SONG LIST -->
+  <ul class="song-list">
+    @for (song of filteredSongs; track $index) {
+      <li class="song-row" [class.active]="isCurrent(song)" (click)="playSong(song)">
 
-  <!-- <div class="song-list">
+        <span class="index">
+          @if (isCurrent(song) && playerService.isPlaying) {
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          } @else {
+            <span class="number">{{ $index + 1 }}</span>
+          }
+        </span>
 
-    <div class="song-card"
-         *ngFor="let song of songs"
-         (click)="playSong(song)"> -->
+        <img [src]="song.imageUrl" alt="" loading="lazy">
 
-      <!-- LEFT -->
-      <!-- <div class="song-left"> -->
-<!-- 
-        <div class="song-avatar">
-          🎧
-        </div> -->  
-
-        <!-- <div class="song-text">
+        <div class="song-text">
           <h3>{{ song.title }}</h3>
           <p>{{ song.artist }}</p>
         </div>
 
-      </div> -->
-
-      <!-- RIGHT PLAY BUTTON -->
-      <!-- <button class="play-btn">
-        ▶
-      </button>
-
-    </div>
-
-  </div> -->
+        <button type="button" class="row-btn"
+                (click)="playSong(song); $event.stopPropagation()"
+                [attr.aria-label]="(isCurrent(song) && playerService.isPlaying ? 'Pause ' : 'Play ') + song.title">
+          @if (isCurrent(song) && playerService.isPlaying) {
+            <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          } @else {
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          }
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">No results for "{{ searchText }}"</li>
+    }
+  </ul>
 
 </div>

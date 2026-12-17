@@ -1,90 +1,80 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PlaylistService } from '../../services/playlist';
-import { SongService } from '../../services/song';
-import { Song } from '../../models/song.model';
-import { Playlist } from '../../models/playlist.model';
-import { ViewChild, ElementRef } from '@angular/core';
 import { PLAYLISTS } from '../../data/playlists-data';
 import { PlayerService } from '../../player.service';
-import { SONGS } from '../../data/songs-data';
-
-
 
 @Component({
   selector: 'app-playlists',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './playlists.html',
   styleUrl: './playlists.scss',
 })
-export class Playlists implements OnInit{
+export class Playlists {
 
-  testMessage = 'RAJU PLAYLIST COMPONENT';
-    filteredSongs = SONGS;
-
-  @ViewChild('audioPlayer')
-audioPlayer!: ElementRef<HTMLAudioElement>;
-  isPlaying = true;
-
-  // playlists: any[] = [];
   playlists = PLAYLISTS;
-
-
-
-  songs = SONGS;
-  selectedPlaylistId: number | null = null;
-  selectedSong: any = null;
   selectedPlaylist: any = null;
-  currentIndex: number = -1;
+  searchText = '';
 
+  constructor(public playerService: PlayerService) {}
 
+  get visibleSongs(): any[] {
+    const songs: any[] = this.selectedPlaylist?.songs ?? [];
+    const term = this.searchText.trim().toLowerCase();
 
-    constructor(
-    private playlistService: PlaylistService,
-    private songService: SongService,
-    private cd: ChangeDetectorRef,
-    public playerService: PlayerService
-    ){
-      // console.log('PLAYLIST COMPONENT CREATED');
+    if (!term) return songs;
+
+    return songs.filter(song =>
+      `${song.title} ${song.artist}`.toLowerCase().includes(term)
+    );
   }
-    ngOnInit(): void {
-      // console.log('Playlists Loaded');
-    this.filteredSongs = this.songs;
-     
 
+  get coverBackground(): string {
+    return `url("${this.selectedPlaylist?.imageUrl}")`;
   }
-loadPlaylists(): void {}
-  
-  openPlaylist(pl: any) {
+
+  get isPlaylistPlaying(): boolean {
+    return this.playerService.isPlaying && this.isInPlaylist(this.selectedPlaylist);
+  }
+
+  openPlaylist(pl: any): void {
     this.selectedPlaylist = pl;
-  }
-playSong(song: any): void {
-
-  this.playerService.playSong(
-    song,
-    this.songs
-  );
-
-}
-
-
-
-
-
-
-playAll(): void {
-  if (!this.selectedPlaylist || !this.selectedPlaylist.songs?.length) {
-    return;
+    this.searchText = '';
   }
 
-  const firstSong = this.selectedPlaylist.songs[0];
+  closePlaylist(): void {
+    this.selectedPlaylist = null;
+  }
 
-  this.playerService.playSong(
-    firstSong,
-    this.selectedPlaylist.songs
-  );
-}
-  
+  isCurrent(song: any): boolean {
+    return this.playerService.currentSong?.id === song.id;
+  }
+
+  playSong(song: any): void {
+    if (this.isCurrent(song)) {
+      this.playerService.togglePlayPause();
+      return;
+    }
+
+    // Pass the playlist's songs so Next / Previous stay inside it
+    this.playerService.playSong(song, this.selectedPlaylist.songs);
+  }
+
+  playPlaylist(pl: any): void {
+    if (pl.songs?.length) {
+      this.playerService.playSong(pl.songs[0], pl.songs);
+    }
+  }
+
+  togglePlaylist(): void {
+    if (this.isInPlaylist(this.selectedPlaylist)) {
+      this.playerService.togglePlayPause();
+    } else {
+      this.playPlaylist(this.selectedPlaylist);
+    }
+  }
+
+  private isInPlaylist(pl: any): boolean {
+    return !!pl?.songs?.some((song: any) => this.isCurrent(song));
+  }
 }
