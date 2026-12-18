@@ -1,0 +1,87 @@
+<div class="playlist-page" [class.artists]="type === 'artist'">
+
+  @if (!selected) {
+    <header class="library-header">
+      <h1>{{ heading }}</h1>
+      <p>{{ items.length }} {{ heading.toLowerCase() }}</p>
+    </header>
+
+    <div class="playlist-grid">
+      @for (item of items; track item.name) {
+        <div class="playlist-card">
+          <div class="art">
+            <img [src]="item.imageUrl" [alt]="item.name" loading="lazy">
+          </div>
+          <button type="button" class="card-link" (click)="selected = item">{{ item.name }}</button>
+          <p>{{ type === 'album' ? 'Album' : 'Artist' }} · {{ item.songs.length }} songs</p>
+        </div>
+      } @empty {
+        <p>Nothing here yet. Add a movie name to your songs.</p>
+      }
+    </div>
+  } @else {
+    <div class="details">
+
+      <div class="hero">
+        <div class="hero-bg" [style.background-image]="coverBackground"></div>
+
+        <button type="button" class="back-btn" (click)="selected = null" aria-label="Back">
+          <svg viewBox="0 0 24 24"><path class="line" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <img class="hero-cover" [src]="selected.imageUrl" [alt]="selected.name">
+
+        <div class="hero-meta">
+          <span>{{ type === 'album' ? 'Album' : 'Artist' }}</span>
+          <h2>{{ selected.name }}</h2>
+          <p>{{ selected.songs.length }} songs</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="play-circle big" (click)="togglePlay(selected)"
+                [attr.aria-label]="isSelectedPlaying ? 'Pause' : 'Play all'">
+          @if (isSelectedPlaying) {
+            <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          } @else {
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          }
+        </button>
+      </div>
+
+      <ul class="song-list">
+        @for (song of selected.songs; track $index) {
+          <li class="song-row" [class.active]="isCurrent(song)" (click)="playSong(song, selected.songs)">
+
+            <span class="index">
+              @if (isCurrent(song) && playerService.isPlaying) {
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              } @else {
+                <span class="number">{{ $index + 1 }}</span>
+              }
+            </span>
+
+            <img [src]="song.imageUrl" alt="" loading="lazy">
+
+            <div class="song-text">
+              <h3>{{ song.title }}</h3>
+              <p>{{ song.artist }}</p>
+            </div>
+
+            <button type="button" class="row-btn"
+                    (click)="playSong(song, selected.songs); $event.stopPropagation()"
+                    [attr.aria-label]="'Play or pause ' + song.title">
+              @if (isCurrent(song) && playerService.isPlaying) {
+                <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              } @else {
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+
+    </div>
+  }
+
+</div>

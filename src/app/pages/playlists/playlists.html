@@ -8,6 +8,13 @@
     </header>
 
     <div class="playlist-grid">
+      <div class="playlist-card">
+  <div class="art">
+    <div class="liked-art" aria-hidden="true">♥</div>
+  </div>
+  <a routerLink="/liked" class="card-link liked-link">Liked Songs</a>
+  <p>Your favourites</p>
+</div>
       @for (pl of playlists; track $index) {
         <div class="playlist-card">
           <div class="art">

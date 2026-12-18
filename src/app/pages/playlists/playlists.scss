@@ -387,3 +387,17 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.liked-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #450af5, #c4efd9);
+  font-size: 64px;
+}
+
+.liked-link {
+  color: #fff;
+  text-decoration: none;
+}

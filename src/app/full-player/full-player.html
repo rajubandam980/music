@@ -99,11 +99,38 @@
 
     <!-- BOTTOM -->
     <footer class="bottom">
-      <button type="button" class="pill" (click)="openQueue.emit()">
+      <button type="button" class="pill" (click)="showQueue = true">
         <svg viewBox="0 0 24 24"><path class="line" d="M4 6h16M4 12h16M4 18h10"/></svg>
         Queue
       </button>
     </footer>
 
   </div>
+    <!-- QUEUE PANEL -->
+  @if (showQueue) {
+    <section class="queue" aria-label="Queue">
+      <header>
+        <h2>Queue</h2>
+        <button type="button" class="icon-btn" (click)="showQueue = false" aria-label="Close queue">✕</button>
+      </header>
+
+      <h3>Now playing</h3>
+      @if (playerService.currentSong; as song) {
+        <div class="queue-row now">
+          <img [src]="song.imageUrl" alt="">
+          <span><b>{{ song.title }}</b><small>{{ song.artist }}</small></span>
+        </div>
+      }
+
+      <h3>{{ playerService.shuffle ? 'In this list (shuffle is on)' : 'Up next' }}</h3>
+      @for (song of upNext; track $index) {
+        <button type="button" class="queue-row" (click)="playFromQueue(song)">
+          <img [src]="song.imageUrl" alt="">
+          <span><b>{{ song.title }}</b><small>{{ song.artist }}</small></span>
+        </button>
+      } @empty {
+        <p>No more songs in this list.</p>
+      }
+    </section>
+  }
 </div>

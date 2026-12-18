@@ -1,0 +1,23 @@
+.liked-hero {
+  background: linear-gradient(180deg, #5038a0, #241b4d);
+}
+
+.liked-cover {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #450af5, #c4efd9);
+  font-size: 90px;
+}
+
+.back-btn {
+  color: #fff;
+}
+
+.heart {
+  color: #1ed760;
+  font-size: 20px;
+}
+
+.empty a {
+  color: #1ed760;
+}

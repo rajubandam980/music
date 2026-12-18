@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PLAYLISTS } from '../../data/playlists-data';
 import { PlayerService } from '../../player.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-playlists',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './playlists.html',
   styleUrl: './playlists.scss',
 })

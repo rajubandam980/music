@@ -9,6 +9,8 @@ import { PlaylistDetails } from './pages/playlist-details/playlist-details';
 import { Profile } from './components/profile/profile';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
+import { Collections } from './pages/collections/collections';
+import { Liked } from './pages/liked/liked';
 
 export const routes: Routes = [
 
@@ -38,7 +40,10 @@ export const routes: Routes = [
   { 
     path: 'profile',
     component: Profile
-  }
+  },
+  { path: 'albums', component: Collections, data: { type: 'album' } },
+{ path: 'artists', component: Collections, data: { type: 'artist' } },
+{ path: 'liked', component: Liked }
 //   {
 //   path: 'playlist/:id',
 //   component: PlaylistDetails

@@ -1,4 +1,4 @@
-import { Component, HostListener, output } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { PlayerService } from '../player.service';
 import { LikesService } from '../services/likes.service';
 
@@ -12,7 +12,19 @@ import { LikesService } from '../services/likes.service';
 export class FullPlayer {
 
   /** Fired when the Queue button is tapped. */
-  openQueue = output<void>();
+    showQueue = false;
+
+  // Songs after the current one; with shuffle, all the others
+  get upNext(): any[] {
+    const { playlist, currentIndex, shuffle } = this.playerService;
+    return shuffle
+      ? playlist.filter((_, i) => i !== currentIndex)
+      : playlist.slice(currentIndex + 1);
+  }
+
+  playFromQueue(song: any): void {
+    this.playerService.playSong(song, this.playerService.playlist);
+  }
 
   constructor(
     public playerService: PlayerService,
@@ -48,7 +60,11 @@ export class FullPlayer {
   // Keyboard shortcuts: Space = play/pause, arrows = previous/next, Esc = close
   @HostListener('window:keydown', ['$event'])
   onKey(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
+        if (event.key === 'Escape') {
+      if (this.showQueue) {
+        this.showQueue = false;
+        return;
+      }
       this.closePlayer();
       return;
     }
